@@ -117,7 +117,11 @@
 
   var banner = document.querySelector('meta[name="apple-itunes-app"]');
 
+  // False once the code is known to be invalid: the App Store button then copies nothing.
+  var codeUsable = false;
+
   function showInvalid() {
+    codeUsable = false;
     banner.setAttribute('content', 'app-id=' + APP_STORE_ID);
     title.textContent = "This invite link isn't valid";
     codeBlock.hidden = true;
@@ -129,6 +133,7 @@
     return;
   }
   codeEl.textContent = code;
+  codeUsable = true;
 
   // People who have the app see "Open" in Safari's banner; it hands the app the invite link.
   banner.setAttribute(
@@ -168,16 +173,27 @@
     }
   }
 
-  copyButton.addEventListener('click', function () {
+  // Copies the code within the tap that asked for it, as Safari requires.
+  function copyCode(done) {
     var clipboard = navigator.clipboard;
     if (clipboard && clipboard.writeText) {
       clipboard.writeText(code).then(
-        function () { settle(true); },
-        function () { settle(copyBySelection()); }
+        function () { done(true); },
+        function () { done(copyBySelection()); }
       );
     } else {
-      settle(copyBySelection());
+      done(copyBySelection());
     }
+  }
+
+  copyButton.addEventListener('click', function () {
+    copyCode(settle);
+  });
+
+  // A new guest installs from here: the same tap copies the code, and the app's
+  // "Got an invite?" card pastes it after sign-in (#320). The link still opens the store.
+  appStore.addEventListener('click', function () {
+    if (codeUsable) copyCode(function (copied) { if (copied) settle(true); });
   });
 
   fetch(INVITE_PREVIEW_URL + '?code=' + encodeURIComponent(code))
