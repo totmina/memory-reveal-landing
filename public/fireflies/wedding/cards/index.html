@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding table cards and signs · Box of Fireflies</title>
+<meta name="description" content="Print table cards and a sign with a QR code to your wedding box. Guests scan it, get the Box of Fireflies app and leave you a message for your first anniversary.">
+<style id="page-size">@page { size: A6; margin: 0; }</style>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 16px 40px; background: #1c2440; color: #2b2b2b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .screen-only { max-width: 560px; margin: 0 auto 20px; background: #fff9f5; border-radius: 14px; padding: 20px; }
+  .screen-only h1 { margin: 0 0 6px; font-size: 22px; }
+  .screen-only p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: #4a4a4a; }
+  label { display: block; margin: 10px 0 4px; font-size: 13px; font-weight: 700; }
+  input, select { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #c9c2bb; border-radius: 8px; background: #fff; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  button { margin-top: 14px; width: 100%; padding: 12px; font-size: 16px; font-weight: 700; border: 0; border-radius: 8px; background: #0a91b1; color: #fff; }
+  button:disabled { background: #b8b2ab; }
+  #missing { margin-top: 12px; color: #b3261e; font-weight: 600; }
+  .preview { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start; }
+
+  /* One printed piece: a table card (A6) or a sign (A4). */
+  .piece { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+  .card { width: 105mm; height: 148mm; padding: 10mm 9mm; }
+  .sign { width: 210mm; height: 297mm; padding: 22mm 20mm; }
+  .overline { margin: 0; font-size: 9pt; letter-spacing: 2.5px; text-transform: uppercase; }
+  .names { margin: 4mm 0 1mm; font-family: Georgia, "Times New Roman", serif; font-size: 22pt; line-height: 1.15; }
+  .date { margin: 0 0 5mm; font-size: 10pt; }
+  .qr { width: 46mm; height: 46mm; background: #fff; padding: 2mm; border-radius: 2mm; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .app-line { margin: 5mm 0 0; font-size: 9.5pt; line-height: 1.4; }
+  .brand { margin: 4mm 0 0; font-size: 8pt; opacity: 0.75; }
+  .sign .overline { font-size: 14pt; }
+  .sign .names { font-size: 44pt; margin: 10mm 0 3mm; }
+  .sign .date { font-size: 16pt; margin-bottom: 12mm; }
+  .sign .qr { width: 100mm; height: 100mm; padding: 4mm; }
+  .sign .app-line { font-size: 17pt; margin-top: 12mm; max-width: 150mm; }
+  .sign .brand { font-size: 12pt; margin-top: 8mm; }
+
+  /* Three styles. */
+  .style-classic .piece { background: #fffdf8; color: #2b2b2b; border: 1px solid #d8cfc4; }
+  .style-classic .overline { color: #8a6d3b; }
+  .style-garden .piece { background: #eef3ea; color: #2f3d2b; border: 1px solid #b9c9ad; }
+  .style-garden .overline { color: #5c7a4e; }
+  .style-garden .names { font-style: italic; }
+  .style-night .piece { background: #1c2440; color: #fff9f5; border: 1px solid #1c2440; }
+  .style-night .overline { color: #f5c04a; }
+
+  @media print {
+    body { background: none; padding: 0; }
+    .screen-only, .no-print { display: none !important; }
+    .preview { display: block; }
+    .piece { border: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body class="style-classic">
+<section class="screen-only">
+  <h1>Table cards and signs</h1>
+  <p>Find your box's invite code in the Box of Fireflies app, on your wedding box's “Invite to this box” screen. Guests who scan the QR code get the Box of Fireflies iPhone app and join your box there. A box holds up to 25 people.</p>
+  <label for="code">Invite code (8 letters and numbers)</label>
+  <input id="code" autocomplete="off" autocapitalize="characters" maxlength="8">
+  <label for="names">Your names</label>
+  <input id="names" maxlength="60" placeholder="Ana &amp; Ben">
+  <label for="date">Wedding date</label>
+  <input id="date" maxlength="40" placeholder="12 June 2027">
+  <div class="row">
+    <div>
+      <label for="style">Style</label>
+      <select id="style">
+        <option value="classic">Classic</option>
+        <option value="garden">Garden</option>
+        <option value="night">Night</option>
+      </select>
+    </div>
+    <div>
+      <label for="print-what">Print</label>
+      <select id="print-what">
+        <option value="card">Table card (A6)</option>
+        <option value="sign">Sign (A4)</option>
+      </select>
+    </div>
+  </div>
+  <button id="print" type="button">Print</button>
+  <p id="missing">Enter your box's 8-character invite code to make the QR code.</p>
+</section>
+
+<div class="preview">
+  <article id="table-card" class="piece card">
+    <p class="overline">Leave us a message</p>
+    <p class="names"></p>
+    <p class="date"></p>
+    <div class="qr"></div>
+    <p class="app-line">Scan with your iPhone camera, get the free Box of Fireflies app, and leave us a message. We open it together on our first anniversary.</p>
+    <p class="brand">Box of Fireflies</p>
+  </article>
+  <article id="sign" class="piece sign">
+    <p class="overline">Leave us a message</p>
+    <p class="names"></p>
+    <p class="date"></p>
+    <div class="qr"></div>
+    <p class="app-line">Scan with your iPhone camera, get the free Box of Fireflies app, and leave us a message. We open it together on our first anniversary.</p>
+    <p class="brand">Box of Fireflies</p>
+  </article>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var INVITE_BASE_URL = 'https://totmina.com/fireflies/invite/';
+  var DEFAULT_CT = 'owned-wedding-card';
+  var STYLES = ['classic', 'garden', 'night'];
+
+  var params = new URLSearchParams(window.location.search);
+  // A partner's code travels to the App Store through the invite page; else the cards' own token.
+  var ct = params.get('ct') || '';
+  if (!/^partner-[a-z0-9-]{1,32}$/.test(ct)) ct = DEFAULT_CT;
+
+  var fields = {
+    code: document.getElementById('code'),
+    names: document.getElementById('names'),
+    date: document.getElementById('date'),
+    style: document.getElementById('style'),
+    printWhat: document.getElementById('print-what'),
+  };
+  fields.code.value = params.get('code') || '';
+  fields.names.value = params.get('names') || '';
+  fields.date.value = params.get('date') || '';
+  if (STYLES.indexOf(params.get('style')) >= 0) fields.style.value = params.get('style');
+  if (params.get('print') === 'sign') fields.printWhat.value = 'sign';
+
+  var pieces = [document.getElementById('table-card'), document.getElementById('sign')];
+  var missing = document.getElementById('missing');
+
+  function inviteUrl(code) {
+    return INVITE_BASE_URL + code + '?ct=' + ct;
+  }
+
+  function render() {
+    var code = fields.code.value.trim().toUpperCase();
+    var valid = /^[A-Z0-9]{8}$/.test(code);
+    var svg = '';
+    if (valid) {
+      var qr = qrcode(0, 'M');
+      qr.addData(inviteUrl(code));
+      qr.make();
+      svg = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    }
+    pieces.forEach(function (piece) {
+      // textContent, never HTML: names and dates are the couple's own text.
+      piece.querySelector('.names').textContent = fields.names.value.trim();
+      piece.querySelector('.date').textContent = fields.date.value.trim();
+      var box = piece.querySelector('.qr');
+      box.innerHTML = svg;
+      box.hidden = !valid;
+      box.setAttribute('data-url', valid ? inviteUrl(code) : '');
+    });
+    missing.hidden = valid;
+    // Cards without a QR code can't be scanned: nothing to print yet.
+    document.getElementById('print').disabled = !valid;
+    document.body.className = 'style-' + fields.style.value;
+    var sign = fields.printWhat.value === 'sign';
+    pieces[0].classList.toggle('no-print', sign);
+    pieces[1].classList.toggle('no-print', !sign);
+    document.getElementById('page-size').textContent = '@page { size: ' + (sign ? 'A4' : 'A6') + '; margin: 0; }';
+  }
+
+  ['code', 'names', 'date'].forEach(function (key) { fields[key].addEventListener('input', render); });
+  fields.style.addEventListener('change', render);
+  fields.printWhat.addEventListener('change', render);
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  render();
+})();
+</script>
+</body>
+</html>
