@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Printed cards carry this address in their QR code (scripts/print-cards.mjs): never move or remove this page. -->
+<title>Type your box code · Box of Fireflies</title>
+<meta name="description" content="Scanned a Box of Fireflies card? Type the code written on it to find the box and join it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a20">
+<link rel="icon" href="/fireflies/invite/icon.png">
+<link rel="stylesheet" href="/fireflies/guides/guide.css">
+<style>
+  main { max-width: 400px; text-align: center; }
+  label { display: block; margin: 0 0 8px; font-weight: 600; }
+  input[name="code"] {
+    width: 100%; padding: 12px; border: 1px solid #4f6e75; border-radius: 14px; background: #13262e; color: #fff4d6;
+    font: inherit; font-size: 26px; font-weight: 600; letter-spacing: 4px; text-align: center; text-transform: uppercase;
+  }
+  button { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/fireflies/">Box of Fireflies</a>
+  <h1>Type the code on your card</h1>
+  <p class="lede">Find the box you're invited to, then add your message in the free iPhone app.</p>
+  <form action="/fireflies/invite/" method="get">
+    <label for="code">Box code</label>
+    <input id="code" name="code" required minlength="8" maxlength="8" pattern="[A-Za-z0-9]{8}" title="8 letters and numbers" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+    <input id="ct" name="ct" type="hidden" value="web-card">
+    <button class="store" type="submit">Find the box</button>
+  </form>
+  <p class="note">No code on the card? Ask the person who put it there.</p>
+</main>
+<script>
+  // Keeps the card's own campaign token for the App Store link on the invite page.
+  var ct = new URLSearchParams(window.location.search).get('ct') || '';
+  if (/^web-card-[a-z-]{1,20}$/.test(ct)) document.getElementById('ct').value = ct;
+</script>
+</body>
+</html>
