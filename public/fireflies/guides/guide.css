@@ -1,0 +1,37 @@
+@font-face { font-family: "Fraunces"; src: url("/fireflies/invite/fonts/Fraunces-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fireflies/invite/fonts/Figtree-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fireflies/invite/fonts/Figtree-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 40px; background: #0b1a20; color: #fff4d6; font-size: 17px; line-height: 1.5;
+  background-image: radial-gradient(ellipse at 50% 0%, #14303a 0%, #0b1a20 55%, #07121a 100%);
+  font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+main { max-width: 640px; margin: 0 auto; }
+a { color: #ffd166; }
+.brand { display: block; margin: 0 0 28px; font-size: 15px; font-weight: 600; color: #a9b8b6; text-decoration: none; text-align: center; }
+.eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #ffd166; }
+h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.15; margin: 8px 0 14px; }
+h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.2; margin: 40px 0 14px; }
+h3 { font-size: 17px; font-weight: 600; margin: 18px 0 4px; }
+h3 + p { margin-top: 0; }
+.lede { margin: 0 0 24px; color: #e8dcc0; }
+.cover { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 24px; }
+.store {
+  display: block; margin: 24px 0 0; padding: 15px 16px; border-radius: 26px; text-align: center; font-size: 17px; font-weight: 600;
+  text-decoration: none; background: #ffd166; color: #0b1a20;
+}
+.note { margin: 10px 0 0; font-size: 14px; color: #a9b8b6; text-align: center; }
+.ideas { margin: 0; padding-left: 32px; }
+.ideas li { margin: 0 0 8px; }
+.ideas li::marker { color: #ffd166; }
+.plan { margin: 0; }
+.plan dt { font-weight: 600; }
+.plan dd { margin: 0 0 14px; color: #e8dcc0; }
+.guides { list-style: none; margin: 0; padding: 0; }
+.guides li { margin: 0 0 12px; padding: 16px 18px; border: 1px solid #24414b; border-radius: 14px; }
+.guides a { font-weight: 600; font-size: 18px; text-decoration: none; }
+.guides span { display: block; color: #a9b8b6; font-size: 15px; }
+footer { margin: 48px 0 0; font-size: 14px; color: #a9b8b6; text-align: center; }
+footer a { color: #a9b8b6; margin: 0 8px; }
