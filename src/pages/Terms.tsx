@@ -32,7 +32,7 @@ const Terms = () => {
             Terms of Use
           </h1>
           <p className="text-xl text-gray-600">
-            Last updated: August 2026
+            Last updated: January 2027
           </p>
         </div>
 
@@ -53,7 +53,7 @@ const Terms = () => {
               </p>
               <ul className="list-disc list-inside text-gray-600 space-y-2">
                 <li>create personal memory Boxes;</li>
-                <li>save text notes, photos, and voice recordings;</li>
+                <li>save text notes, photos, short videos (including Live Photos), and voice recordings;</li>
                 <li>set Reveal Dates for your memories;</li>
                 <li>invite other users to join your Boxes;</li>
                 <li>preserve and share meaningful moments with people you choose.</li>
@@ -72,7 +72,7 @@ const Terms = () => {
             <section>
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Your Content</h2>
               <p className="text-gray-600 leading-relaxed">
-                You retain ownership of the content you create and upload, including photos, voice recordings, text notes, and other memories.
+                You retain ownership of the content you create and upload, including photos, videos, voice recordings, text notes, and other memories.
                 By using the App, you grant us permission to store, process, and display your content only as necessary to provide the Service.
                 We do not claim ownership of your content.
               </p>

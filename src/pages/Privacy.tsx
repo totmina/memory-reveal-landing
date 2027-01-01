@@ -32,7 +32,7 @@ const Privacy = () => {
             Privacy Policy
           </h1>
           <p className="text-xl text-gray-600">
-            Last updated: August 2026
+            Last updated: December 2026
           </p>
         </div>
 
@@ -66,7 +66,7 @@ const Privacy = () => {
                   <h3 className="text-lg font-medium text-gray-900 mb-2">Content You Create</h3>
                   <p className="text-gray-600 mb-2">You choose what to store in your Boxes, including:</p>
                   <ul className="list-disc list-inside text-gray-600 space-y-1">
-                    <li>Photos</li>
+                    <li>Photos and short videos, including Live Photos</li>
                     <li>Voice recordings</li>
                     <li>Text notes</li>
                     <li>Box titles</li>
@@ -84,6 +84,14 @@ const Privacy = () => {
                     and crash reports to improve the reliability and security of the App.
                   </p>
                 </div>
+                <div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">Usage Information</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    We collect information about how you use the App, such as which features you open and when you create or share a Box,
+                    to understand what works and improve the App. We use an analytics service provider to process this information on our behalf.
+                    It is not used for advertising.
+                  </p>
+                </div>
               </div>
             </section>
 
@@ -93,7 +101,7 @@ const Privacy = () => {
                 Depending on how you use the App, we may request permission to access:
               </p>
               <ul className="list-disc list-inside text-gray-600 space-y-1">
-                <li>Photos (to upload images)</li>
+                <li>Photos (to upload images and videos)</li>
                 <li>Microphone (to record voice memories)</li>
                 <li>Notifications (to notify you about Reveal Dates and other important events)</li>
               </ul>
@@ -135,6 +143,14 @@ const Privacy = () => {
                 Your memories are shared only with users you explicitly invite to the same Box.
                 We may disclose information only if required by law or when necessary to protect the security of our users or the Service.
               </p>
+              <p className="text-gray-600 leading-relaxed mt-2">
+                We use trusted service providers to run the App: hosting and storage for your account and memories, push notifications,
+                subscription management, analytics and crash reporting. They process information only to provide these services to us.
+              </p>
+              <p className="text-gray-600 leading-relaxed mt-2">
+                Some of these providers may process information outside the European Economic Area, including in the United States,
+                under safeguards such as the European Commission’s Standard Contractual Clauses.
+              </p>
             </section>
 
             <section>
@@ -163,6 +179,7 @@ const Privacy = () => {
                 <li>request a copy of your personal data.</li>
               </ul>
               <p className="text-gray-600 mt-2">You can delete your account directly from the App.</p>
+              <p className="text-gray-600 mt-2">You can turn off usage analytics at any time in Settings.</p>
             </section>
 
             <section>
